@@ -31,6 +31,16 @@
         <a class="brand" href="#top" aria-label="Creas home">
           <img src="assets/creas-mascot.svg" alt="" width="30" height="30" />
           <span>Creas</span>
+          <svg class="brand-sparkle" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z" fill="url(#chromeSpark)" />
+            <defs>
+              <linearGradient id="chromeSpark" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f0faff" />
+                <stop offset="50%" stop-color="#7be8ff" />
+                <stop offset="100%" stop-color="#95abff" />
+              </linearGradient>
+            </defs>
+          </svg>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="#styles">Styles</a>
@@ -97,10 +107,15 @@
               </div>
             </div>
 
+            <div class="stage-chrome-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+
             <div class="stage-topbar">
               <div class="stage-status">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span id="active-style-label">Ship</span>
+                <span class="stage-time" id="stage-time" aria-hidden="true">00:01 / 00:16</span>
               </div>
               <div class="stage-controls">
                 <div class="palette-group" role="group" aria-label="Color palette preview">

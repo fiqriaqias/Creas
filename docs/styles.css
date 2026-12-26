@@ -1,12 +1,16 @@
 :root {
-  --bg-abyss: #050b16;
-  --surface-glass: rgba(11, 24, 43, 0.72);
+  --bg-abyss: #040914;
+  --surface-glass: rgba(9, 20, 38, 0.72);
   --surface-subtle: rgba(16, 33, 58, 0.42);
   --border-glass: rgba(154, 214, 250, 0.16);
-  --border-strong: rgba(154, 214, 250, 0.3);
+  --border-strong: rgba(186, 230, 255, 0.34);
+  --chrome-bright: #e8f6ff;
+  --chrome-mid: #8cb7d9;
+  --irid-cyan: #7be8ff;
+  --irid-periwinkle: #95abff;
   --ink-primary: #f4f9ff;
-  --ink-secondary: #9bb8d4;
-  --ink-muted: #7894b0;
+  --ink-secondary: #9cb9d6;
+  --ink-muted: #7b97b4;
   --accent-ocean: #4cc2ff;
   --accent-deep: #0b5d99;
   --radius-sm: 8px;
@@ -31,14 +35,36 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse 90% 420px at 50% -120px, rgba(35, 118, 178, 0.2), transparent 72%),
+    radial-gradient(ellipse 88% 420px at 50% -110px, rgba(64, 168, 232, 0.22), transparent 70%),
+    radial-gradient(ellipse 56% 360px at 82% 8%, rgba(120, 146, 255, 0.11), transparent 72%),
     var(--bg-abyss);
   line-height: 1.65;
   color: var(--ink-primary);
+}
+
+/* Restrained Y2K micro-dot coordinate grid faded out toward edges */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(160, 216, 255, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 66% at 50% 24%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 66% at 50% 24%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -91,6 +117,13 @@ button {
 
 .brand img {
   display: block;
+}
+
+.brand-sparkle {
+  display: block;
+  margin-left: -4px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 6px rgba(123, 232, 255, 0.45));
 }
 
 .site-nav {
@@ -187,25 +220,49 @@ button {
 }
 
 .btn-primary {
-  background: var(--accent-ocean);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #98e8ff 0%, #52c6ff 52%, #1e96dc 100%);
   color: #031324;
-  border-color: rgba(190, 234, 255, 0.5);
-  box-shadow: 0 8px 24px rgba(24, 146, 214, 0.28);
+  border-color: rgba(232, 246, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(6, 56, 108, 0.3),
+    0 10px 26px rgba(34, 152, 224, 0.34),
+    0 0 0 1px rgba(149, 171, 255, 0.22);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 48%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.08) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
 }
 
 .btn-primary:hover {
-  background: #6fd0ff;
+  filter: brightness(1.07);
 }
 
 .btn-secondary {
-  background: rgba(15, 34, 60, 0.65);
-  color: var(--ink-primary);
-  border-color: var(--border-glass);
+  background: linear-gradient(180deg, rgba(28, 52, 86, 0.76) 0%, rgba(12, 26, 48, 0.8) 100%);
+  color: var(--chrome-bright);
+  border-color: rgba(186, 226, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(232, 246, 255, 0.2);
 }
 
 .btn-secondary:hover {
-  background: rgba(22, 48, 82, 0.85);
-  border-color: var(--border-strong);
+  background: linear-gradient(180deg, rgba(38, 68, 110, 0.88) 0%, rgba(16, 35, 62, 0.9) 100%);
+  border-color: rgba(186, 226, 255, 0.44);
 }
 
 .btn-quiet {
@@ -231,14 +288,89 @@ button {
   height: 416px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(196, 232, 255, 0.24);
   background:
-    radial-gradient(ellipse 80% 70% at 18% 18%, rgba(44, 108, 158, 0.38), transparent 62%),
-    radial-gradient(ellipse 68% 65% at 84% 72%, rgba(74, 66, 118, 0.28), transparent 62%),
-    linear-gradient(145deg, #0b1628 0%, #101f36 52%, #181c30 100%);
+    radial-gradient(ellipse 80% 70% at 18% 18%, rgba(44, 118, 178, 0.4), transparent 62%),
+    radial-gradient(ellipse 68% 65% at 84% 72%, rgba(92, 98, 178, 0.28), transparent 62%),
+    linear-gradient(145deg, #091426 0%, #0e1e36 52%, #151b32 100%);
   box-shadow:
-    inset 0 1px 0 rgba(215, 240, 255, 0.14),
-    0 32px 80px rgba(0, 4, 14, 0.62);
+    inset 0 1px 0 rgba(235, 248, 255, 0.34),
+    inset 0 0 0 1px rgba(149, 171, 255, 0.08),
+    0 32px 80px rgba(0, 4, 14, 0.66),
+    0 0 42px rgba(76, 194, 255, 0.08);
+}
+
+/* Liquid-chrome iridescent border ring (preserves translucent backdrop-filter) */
+.desktop-stage::after,
+.stage-pills::after,
+.spec-panel::after,
+.download-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    132deg,
+    rgba(232, 246, 255, 0.52) 0%,
+    rgba(123, 232, 255, 0.28) 28%,
+    rgba(149, 171, 255, 0.34) 62%,
+    rgba(196, 232, 255, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Subtle Y2K chrome corner ticks framing the desktop viewport */
+.stage-chrome-corners {
+  position: absolute;
+  inset: 52px 14px 48px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.stage-chrome-corners span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(214, 240, 255, 0.32);
+  border-style: solid;
+}
+
+.stage-chrome-corners span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 4px;
+}
+
+.stage-chrome-corners span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+  border-top-right-radius: 4px;
+}
+
+.stage-chrome-corners span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 4px;
+}
+
+.stage-chrome-corners span:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 4px;
 }
 
 .stage-wallpaper {
@@ -384,7 +516,19 @@ button {
   padding: 6px 14px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: var(--chrome-bright);
+  box-shadow: inset 0 1px 0 rgba(235, 248, 255, 0.2);
+}
+
+.stage-time {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(186, 226, 255, 0.22);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--chrome-mid);
+  font-variant-numeric: tabular-nums;
 }
 
 .status-dot {
@@ -421,9 +565,10 @@ button {
 }
 
 .palette-btn.is-active {
-  background: rgba(76, 194, 255, 0.16);
-  border-color: rgba(76, 194, 255, 0.32);
-  color: var(--ink-primary);
+  background: linear-gradient(180deg, rgba(134, 228, 255, 0.28) 0%, rgba(44, 134, 206, 0.2) 100%);
+  border-color: rgba(186, 234, 255, 0.42);
+  color: var(--chrome-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 
 .swatch {
@@ -479,16 +624,20 @@ button {
 }
 
 .stage-pills {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
   max-width: 100%;
   padding: 5px;
   border-radius: 999px;
-  background: rgba(8, 18, 34, 0.78);
+  background: rgba(7, 16, 32, 0.76);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(154, 214, 250, 0.16);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 248, 255, 0.22),
+    0 12px 28px rgba(0, 4, 14, 0.38);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -516,10 +665,11 @@ button {
 }
 
 .pill-btn.is-active {
-  background: rgba(76, 194, 255, 0.18);
-  border-color: rgba(76, 194, 255, 0.36);
-  color: var(--ink-primary);
+  background: linear-gradient(180deg, rgba(134, 228, 255, 0.28) 0%, rgba(40, 134, 206, 0.2) 100%);
+  border-color: rgba(186, 234, 255, 0.44);
+  color: var(--chrome-bright);
   font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 /* Mock Windows taskbar */
@@ -632,6 +782,7 @@ button {
 }
 
 .style-row {
+  position: relative;
   appearance: none;
   text-align: left;
   display: flex;
@@ -640,10 +791,19 @@ button {
   padding: 18px 20px 18px 22px;
   border: 0;
   border-bottom: 1px solid var(--border-glass);
-  border-left: 2px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition: background-color 140ms ease, border-left-color 140ms ease;
+  transition: background-color 140ms ease;
+}
+
+.style-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: transparent;
 }
 
 .style-row:nth-child(odd) {
@@ -651,12 +811,16 @@ button {
 }
 
 .style-row:hover {
-  background: rgba(22, 46, 78, 0.28);
+  background: rgba(24, 52, 88, 0.3);
 }
 
 .style-row.is-active {
-  background: rgba(34, 88, 134, 0.26);
-  border-left-color: var(--accent-ocean);
+  background: linear-gradient(90deg, rgba(64, 152, 224, 0.22) 0%, rgba(112, 134, 232, 0.08) 65%, transparent 100%);
+  box-shadow: inset 0 1px 0 rgba(224, 244, 255, 0.12);
+}
+
+.style-row.is-active::before {
+  background: linear-gradient(180deg, #b8ecff 0%, #4cc2ff 50%, #95abff 100%);
 }
 
 .style-row-head {
@@ -730,14 +894,17 @@ button {
 }
 
 .spec-panel {
+  position: relative;
   margin-top: 6px;
   padding: 26px 28px;
   border-radius: var(--radius-md);
-  background: var(--surface-glass);
+  background: linear-gradient(160deg, rgba(14, 30, 56, 0.72) 0%, rgba(8, 18, 34, 0.78) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-glass);
-  box-shadow: inset 0 1px 0 rgba(210, 236, 255, 0.08);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 248, 255, 0.24),
+    0 20px 44px rgba(0, 4, 14, 0.36);
 }
 
 .spec-panel h3 {
@@ -774,12 +941,15 @@ button {
 
 /* Download Panel */
 .download-panel {
+  position: relative;
   border-radius: var(--radius-lg);
-  background: var(--surface-glass);
+  background: linear-gradient(160deg, rgba(14, 30, 56, 0.72) 0%, rgba(8, 18, 34, 0.8) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-glass);
-  box-shadow: inset 0 1px 0 rgba(210, 236, 255, 0.09);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 248, 255, 0.24),
+    0 24px 56px rgba(0, 4, 14, 0.44);
   overflow: hidden;
 }
 
@@ -1014,6 +1184,14 @@ button {
     font-size: 0.76rem;
   }
 
+  .stage-time {
+    display: none;
+  }
+
+  .stage-chrome-corners {
+    inset: 48px 10px 46px;
+  }
+
   .stage-controls {
     padding: 4px 6px;
     gap: 4px;
@@ -1044,6 +1222,11 @@ button {
 
   .stage-pills {
     max-width: 100%;
+    border-color: rgba(196, 232, 255, 0.26);
+  }
+
+  .stage-pills::after {
+    display: none;
   }
 
   .pill-btn {
