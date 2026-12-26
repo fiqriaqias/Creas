@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creas — Live desktop lyrics for Spotify</title>
+    <meta
+      name="description"
+      content="Creas follows Spotify on Windows and lights each word the moment it is sung inside a transparent, click-through layer over your desktop."
+    />
+    <meta property="og:title" content="Creas — Live desktop lyrics for Spotify" />
+    <meta
+      property="og:description"
+      content="Sixteen word-level lyric styles, album-cover color matching, and a quiet system tray app for Windows 10 and 11."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fiqriaqias.github.io/Creas/" />
+    <meta name="theme-color" content="#050b16" />
+    <link rel="icon" type="image/svg+xml" href="assets/creas-mascot.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Creas home">
+          <img src="assets/creas-mascot.svg" alt="" width="30" height="30" />
+          <span>Creas</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#styles">Styles</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/fiqriaqias/Creas" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="horizon-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-copy">
+            <h1>Lyrics that land on the word, right over your desktop.</h1>
+            <p class="hero-lead">
+              Creas follows Spotify on Windows and lights each word the moment it is sung inside a transparent layer that never catches a click.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-setup.exe"
+              >
+                Download for Windows
+              </a>
+              <a
+                class="btn btn-quiet"
+                href="https://github.com/fiqriaqias/Creas/releases/latest"
+                target="_blank"
+                rel="noopener"
+              >
+                View release on GitHub
+              </a>
+            </div>
+            <p class="hero-meta">Windows 10 and 11, 64-bit, 2.5 MB installer (v1.0.0)</p>
+          </div>
+
+          <figure class="desktop-stage" id="stage" aria-label="Interactive preview of Creas lyrics over a Windows desktop">
+            <div class="stage-wallpaper" aria-hidden="true">
+              <div class="mock-window">
+                <div class="mock-window-bar">
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                  <span class="mock-dot"></span>
+                  <span class="mock-title">notes.md</span>
+                </div>
+                <div class="mock-window-body">
+                  <div class="mock-line w-40"></div>
+                  <div class="mock-line w-78"></div>
+                  <div class="mock-line w-62"></div>
+                  <div class="mock-gap"></div>
+                  <div class="mock-line w-85"></div>
+                  <div class="mock-line w-52"></div>
+                  <div class="mock-line w-68"></div>
+                </div>
+              </div>
+              <div class="mock-side-card">
+                <div class="mock-cover"></div>
+                <div class="mock-track-meta">
+                  <span class="mock-track-name">Quiet Harbor</span>
+                  <span class="mock-track-artist">Demo track</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-topbar">
+              <div class="stage-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="active-style-label">Ship</span>
+              </div>
+              <div class="stage-controls">
+                <div class="palette-group" role="group" aria-label="Color palette preview">
+                  <button type="button" class="palette-btn is-active" data-palette="ocean" aria-pressed="true" title="Ocean Dusk">
+                    <span class="swatch swatch-ocean" aria-hidden="true"></span>
+                    <span class="palette-label">Ocean Dusk</span>
+                  </button>
+                  <button type="button" class="palette-btn" data-palette="amber" aria-pressed="false" title="Amber Vinyl">
+                    <span class="swatch swatch-amber" aria-hidden="true"></span>
+                    <span class="palette-label">Amber Vinyl</span>
+                  </button>
+                  <button type="button" class="palette-btn" data-palette="mint" aria-pressed="false" title="Mint Glass">
+                    <span class="swatch swatch-mint" aria-hidden="true"></span>
+                    <span class="palette-label">Mint Glass</span>
+                  </button>
+                </div>
+                <button type="button" class="playback-btn" id="play-toggle" aria-pressed="true" aria-label="Pause preview">
+                  Pause
+                </button>
+              </div>
+            </div>
+
+            <canvas id="lyric-stage" width="1120" height="500"></canvas>
+
+            <div class="pointer-hint" id="pointer-hint" hidden>
+              Move your pointer across the dots
+            </div>
+
+            <div class="stage-pills" role="group" aria-label="Featured lyric styles">
+              <button type="button" class="pill-btn is-active" data-style="ship">Ship</button>
+              <button type="button" class="pill-btn" data-style="constellation">Constellation</button>
+              <button type="button" class="pill-btn" data-style="codestyle">Codestyle</button>
+              <button type="button" class="pill-btn" data-style="record">Record</button>
+              <button type="button" class="pill-btn" data-style="magnetic_rose">Magnetic Rose</button>
+              <button type="button" class="pill-btn" data-style="fisheye">Fisheye</button>
+              <button type="button" class="pill-btn" data-style="silk">Silk</button>
+              <button type="button" class="pill-btn" data-style="butter">Butter</button>
+            </div>
+
+            <div class="mock-taskbar" aria-hidden="true">
+              <div class="taskbar-cluster">
+                <span class="tb-win"></span>
+                <span class="tb-search">Search</span>
+                <span class="tb-app tb-spotify"></span>
+                <span class="tb-app tb-editor"></span>
+                <span class="tb-app tb-browser"></span>
+              </div>
+              <div class="taskbar-tray">
+                <img src="assets/creas-mascot.svg" alt="" width="16" height="16" />
+                <span class="tb-clock">21:42</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="styles">
+        <div class="container">
+          <div class="section-head">
+            <h2>Sixteen ways to read a song</h2>
+            <p>
+              Select any style below to preview it on the desktop stage. Inside Creas, every style runs on a built-in demo track even with no music playing, and you can pin favorites to the tray menu.
+            </p>
+          </div>
+          <div class="style-index" id="style-index" role="list" aria-label="All sixteen lyric styles"></div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container split-layout">
+          <div class="editorial-notes">
+            <h2>Designed to stay out of the way</h2>
+
+            <article class="note-item">
+              <h3>Click-through by default</h3>
+              <p>
+                The lyric window floats above every other app while passing mouse and keyboard input straight through. Keep coding, reading, or gaming underneath without moving anything out of sight.
+              </p>
+            </article>
+
+            <article class="note-item">
+              <h3>Matched to the record</h3>
+              <p>
+                Turn on album-cover matching to pull lyric, highlight, and secondary colors straight from Spotify, or dial them in by hand across seven typefaces and a scale range from 25% to 180%.
+              </p>
+            </article>
+
+            <article class="note-item">
+              <h3>Quiet in the system tray</h3>
+              <p>
+                Close the Settings window once you pick a look and Creas frees its renderer while keeping only the overlay and tray icon running. Right-click the tray icon to switch pinned styles mid-song, or nudge timing in 0.1s steps from the Spotify status panel.
+              </p>
+            </article>
+          </div>
+
+          <aside class="spec-panel" aria-label="Technical specifications">
+            <h3>Specifications</h3>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Platform</dt>
+                <dd>Windows 10 / 11 (64-bit)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Music player</dt>
+                <dd>Spotify Desktop via Windows SMTC</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Lyrics source</dt>
+                <dd>LRCLIB, word-level and synced</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Scale range</dt>
+                <dd>25% to 180%, 7 typefaces</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Settings file</dt>
+                <dd>%LOCALAPPDATA%\creas\settings.json</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Telemetry</dt>
+                <dd>None — only track title, artist, and duration leave your PC to look up lyrics</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <div class="section-head">
+            <h2>Download v1.0.0</h2>
+            <p>
+              Pick the package that fits your setup. The per-user installer works for most Windows PCs without asking for administrator permission.
+            </p>
+          </div>
+
+          <div class="download-panel">
+            <div class="download-row is-recommended">
+              <div class="download-info">
+                <div class="download-title">
+                  <strong>Creas_1.0.0_x64-setup.exe</strong>
+                  <span class="download-size">2.50 MB</span>
+                </div>
+                <p>Per-user Windows installer with no administrator prompt, Start Menu shortcut, uninstaller, and automatic WebView2 check.</p>
+              </div>
+              <a
+                class="btn btn-primary"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-setup.exe"
+              >
+                Download installer
+              </a>
+            </div>
+
+            <div class="download-row">
+              <div class="download-info">
+                <div class="download-title">
+                  <strong>Creas_1.0.0_x64_en-US.msi</strong>
+                  <span class="download-size">3.42 MB</span>
+                </div>
+                <p>Standard Windows Installer package for managed or traditional installs.</p>
+              </div>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64_en-US.msi"
+              >
+                Download MSI
+              </a>
+            </div>
+
+            <div class="download-row">
+              <div class="download-info">
+                <div class="download-title">
+                  <strong>Creas_1.0.0_x64-portable.zip</strong>
+                  <span class="download-size">3.10 MB</span>
+                </div>
+                <p>Extract the archive and run creas.exe directly without installing anything.</p>
+              </div>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-portable.zip"
+              >
+                Download portable
+              </a>
+            </div>
+
+            <div class="smartscreen-note">
+              <strong>Note about Windows SmartScreen:</strong> Version 1.0.0 is not yet code-signed, so Windows may show a prompt saying "Windows protected your PC". Choose <em>More info</em> and then <em>Run anyway</em>. You can check the SHA-256 hashes below before launching.
+            </div>
+
+            <details class="checksum-box">
+              <summary>Verify SHA-256 checksums</summary>
+              <div class="checksum-inner">
+                <pre id="checksum-text">f8bd41e0c6f06e31d6f1d3310fb31c13bc34ba6fe4c4ec5b0e8946a34d3ce679  Creas_1.0.0_x64-setup.exe
+3abb781d576ece48994308b0c3b255f3be95b8dc42318b796e51864faf58ed54  Creas_1.0.0_x64_en-US.msi
+b034b732b0ea9d26ecf310fd3a652d6860c04153df0f272959b051be29720f45  Creas_1.0.0_x64-portable.zip</pre>
+                <div class="checksum-actions">
+                  <button type="button" class="btn btn-secondary btn-small" id="copy-checksums">
+                    Copy checksums
+                  </button>
+                  <span class="checksum-hint">Check in PowerShell with Get-FileHash .\Creas_1.0.0_x64-setup.exe -Algorithm SHA256</span>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span>Creas v1.0.0 by creaqias</span>
+          <span class="footer-copy">Copyright © 2026 creaqias</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/fiqriaqias/Creas" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="https://github.com/fiqriaqias/Creas/releases" target="_blank" rel="noopener">All Releases</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
