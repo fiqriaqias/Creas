@@ -119,13 +119,6 @@ button {
   display: block;
 }
 
-.brand-sparkle {
-  display: block;
-  margin-left: -4px;
-  opacity: 0.92;
-  filter: drop-shadow(0 0 6px rgba(123, 232, 255, 0.45));
-}
-
 .site-nav {
   display: flex;
   align-items: center;
@@ -1139,18 +1132,27 @@ button {
 
   .header-inner {
     min-height: 60px;
+    gap: 10px;
   }
 
   .site-nav {
-    gap: 14px;
+    gap: 9px;
   }
 
-  .site-nav a:nth-child(2) {
+  .site-nav a[href="#styles"],
+  .site-nav a[href="#how-it-works"],
+  .site-nav a[href="https://github.com/fiqriaqias/Creas"] {
     display: none;
   }
 
   .site-nav a {
-    font-size: 0.86rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .nav-3d-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .hero {
@@ -1721,6 +1723,468 @@ html.js-motion [data-reveal-item].is-visible {
   flex-shrink: 0;
 }
 
+.coffee-img-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.22));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow-tag {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--irid-cyan);
+  margin-bottom: 10px;
+}
+
+/* Horizontal Glass Support Strip ("Built solo, kept ad-free.") */
+.support-card {
+  position: relative;
+  margin-top: 26px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: linear-gradient(150deg, rgba(13, 28, 52, 0.76) 0%, rgba(7, 15, 29, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 246, 255, 0.2),
+    0 20px 48px rgba(0, 4, 14, 0.42);
+  overflow: hidden;
+}
+
+.support-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    132deg,
+    rgba(232, 246, 255, 0.4) 0%,
+    rgba(123, 232, 255, 0.28) 45%,
+    rgba(149, 171, 255, 0.22) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.support-card::before,
+.feedback-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(123, 232, 255, 0.09),
+    transparent 62%
+  );
+  z-index: 0;
+}
+
+.support-card:hover::before,
+.feedback-shell:hover::before {
+  opacity: 1;
+}
+
+.support-card > *,
+.feedback-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.support-card-copy h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.24rem, 2vw, 1.48rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.support-card-copy p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.support-card-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 2-Column Sticky Editorial Help & FAQ Split */
+.faq-split {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.faq-aside {
+  position: sticky;
+  top: 96px;
+}
+
+.split-heading {
+  margin: 0 0 14px;
+  font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.split-lead {
+  margin: 0 0 22px;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.faq-shortcut-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(9, 21, 40, 0.74);
+  border: 1px solid rgba(154, 214, 250, 0.18);
+  box-shadow: inset 0 1px 0 rgba(232, 246, 255, 0.12);
+  font-size: 0.82rem;
+}
+
+.faq-shortcut-chip .chip-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.faq-shortcut-chip code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(76, 194, 255, 0.14);
+  border: 1px solid rgba(123, 232, 255, 0.28);
+  color: var(--chrome-bright);
+}
+
+.faq-shortcut-chip .chip-note {
+  color: var(--ink-secondary);
+}
+
+.faq-list {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(12, 26, 48, 0.62), rgba(7, 15, 29, 0.76));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(154, 214, 250, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 246, 255, 0.12),
+    0 20px 44px rgba(0, 4, 14, 0.34);
+  overflow: hidden;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(154, 214, 250, 0.11);
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 24px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q:hover {
+  color: var(--irid-cyan);
+  background: rgba(76, 194, 255, 0.04);
+}
+
+.faq-chevron {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-right: 1.75px solid rgba(186, 218, 245, 0.75);
+  border-bottom: 1.75px solid rgba(186, 218, 245, 0.75);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.faq-q:hover .faq-chevron {
+  border-color: var(--irid-cyan);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: translateY(2px) rotate(-135deg);
+  border-color: var(--irid-cyan);
+}
+
+.faq-a {
+  padding: 0 28px 20px 24px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+.faq-a p {
+  margin: 0;
+}
+
+.faq-a code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(76, 194, 255, 0.12);
+  color: var(--chrome-bright);
+}
+
+/* 2-Column Frosted Glass Feedback Split Card */
+.feedback-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px;
+  padding: 38px 40px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, rgba(13, 28, 52, 0.76) 0%, rgba(7, 15, 29, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(154, 214, 250, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 246, 255, 0.16),
+    0 24px 56px rgba(0, 4, 14, 0.44);
+  overflow: hidden;
+}
+
+.feedback-intro h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+}
+
+.feedback-intro p {
+  margin: 0 0 24px;
+  max-width: 38ch;
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.topic-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 214, 250, 0.2);
+  background: rgba(8, 18, 34, 0.64);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.topic-pill:hover {
+  color: var(--ink-primary);
+  border-color: rgba(123, 232, 255, 0.36);
+}
+
+.topic-pill.is-active {
+  color: #f4fbff;
+  border-color: rgba(123, 232, 255, 0.56);
+  background: linear-gradient(135deg, rgba(44, 134, 192, 0.34), rgba(16, 62, 108, 0.46));
+  box-shadow:
+    inset 0 1px 0 rgba(232, 248, 255, 0.26),
+    0 6px 18px rgba(42, 152, 224, 0.18);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.field-opt {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.feedback-textarea,
+.feedback-input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  background: rgba(6, 14, 28, 0.72);
+  border: 1px solid rgba(154, 214, 250, 0.18);
+  border-radius: 12px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.feedback-textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.56;
+}
+
+.feedback-textarea::placeholder,
+.feedback-input::placeholder {
+  color: rgba(148, 178, 208, 0.54);
+}
+
+.feedback-textarea:focus,
+.feedback-input:focus {
+  border-color: rgba(123, 232, 255, 0.56);
+  background: rgba(10, 22, 42, 0.88);
+  box-shadow: 0 0 0 3px rgba(76, 194, 255, 0.16);
+}
+
+.feedback-textarea.is-invalid {
+  border-color: rgba(255, 118, 118, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 118, 118, 0.14);
+}
+
+.feedback-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.feedback-status {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  min-height: 1.3em;
+}
+
+.feedback-status.is-error {
+  color: #ff9c9c;
+}
+
+.feedback-status.is-success {
+  color: #8de8d0;
+}
+
+.feedback-status a {
+  color: var(--irid-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-feedback-submit {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .faq-split,
+  .feedback-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .faq-aside {
+    position: static;
+  }
+
+  .feedback-shell {
+    padding: 30px 26px;
+  }
+}
+
 .support-banner {
   position: relative;
   margin-top: 22px;
@@ -1806,6 +2270,40 @@ html.js-motion [data-reveal-item].is-visible {
 }
 
 @media (max-width: 680px) {
+  .support-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .support-card-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .faq-q {
+    padding: 17px 18px;
+  }
+
+  .faq-a {
+    padding: 0 20px 18px 18px;
+  }
+
+  .feedback-shell {
+    padding: 24px 18px;
+  }
+
+  .feedback-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn-feedback-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
   .support-banner {
     flex-direction: column;
     align-items: flex-start;
