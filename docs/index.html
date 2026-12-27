@@ -26,6 +26,53 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Full-Screen Interactive 3D Creas Mascot Intro Splash -->
+    <div
+      class="intro-splash"
+      id="intro-splash"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Creas 3D Interactive Intro"
+    >
+      <div class="splash-halo" aria-hidden="true"></div>
+      <div class="splash-corners" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="splash-center">
+        <div class="splash-stage-wrap" id="splash-stage-wrap">
+          <canvas id="splash-mascot-canvas" width="440" height="440"></canvas>
+          <img
+            src="assets/creas-mascot.svg"
+            alt="Creas 3D Mascot"
+            class="splash-fallback-img"
+            id="splash-fallback-img"
+            hidden
+          />
+          <div class="splash-pulse-ring" id="splash-pulse-ring" aria-hidden="true"></div>
+        </div>
+
+        <div class="splash-copy">
+          <div class="splash-kicker">
+            <span>Creas v1.0.1</span>
+            <span class="splash-kicker-dot" aria-hidden="true"></span>
+            <span>Windows Desktop Overlay</span>
+          </div>
+          <h2 class="splash-title">Feel every word as it lands.</h2>
+          <p class="splash-hint">Move or drag the 3D icon · Click to pulse · Scroll to enter</p>
+          <div class="splash-actions">
+            <button type="button" class="btn btn-primary splash-enter-btn" id="splash-enter-btn">
+              Enter Creas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="splash-scroll-cue" aria-hidden="true">
+        <span class="splash-scroll-line"></span>
+      </div>
+    </div>
+
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Creas home">
@@ -46,9 +93,13 @@
           <a href="#styles">Styles</a>
           <a href="#how-it-works">How it works</a>
           <a href="#download">Download</a>
+          <button type="button" class="nav-3d-btn" id="replay-intro-btn" title="Open interactive 3D mascot">
+            3D Icon
+          </button>
           <a href="https://github.com/fiqriaqias/Creas" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="top">
@@ -56,16 +107,31 @@
         <div class="horizon-glow" aria-hidden="true"></div>
         <div class="container">
           <div class="hero-copy">
-            <h1>Lyrics that land on the word, right over your desktop.</h1>
-            <p class="hero-lead">
+            <h1 data-hero-step="1">Lyrics that land on the word, right over your desktop.</h1>
+            <p class="hero-lead" data-hero-step="2">
               Creas follows Spotify on Windows and lights each word the moment it is sung inside a transparent layer that never catches a click.
             </p>
-            <div class="hero-actions">
+            <div class="hero-actions" data-hero-step="3">
               <a
                 class="btn btn-primary"
-                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-setup.exe"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.1_x64-setup.exe"
               >
                 Download for Windows
+              </a>
+              <a
+                class="btn btn-coffee"
+                href="https://sociabuzz.com/fiqriaqias/tribe"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="coffee-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" x2="6" y1="2" y2="4" />
+                  <line x1="10" x2="10" y1="2" y2="4" />
+                  <line x1="14" x2="14" y1="2" y2="4" />
+                </svg>
+                <span>Buy me a coffee</span>
               </a>
               <a
                 class="btn btn-quiet"
@@ -76,10 +142,10 @@
                 View release on GitHub
               </a>
             </div>
-            <p class="hero-meta">Windows 10 and 11, 64-bit, 2.5 MB installer (v1.0.0)</p>
+            <p class="hero-meta" data-hero-step="4">Windows 10 and 11, 64-bit, 2.54 MB installer (v1.0.1)</p>
           </div>
 
-          <figure class="desktop-stage" id="stage" aria-label="Interactive preview of Creas lyrics over a Windows desktop">
+          <figure class="desktop-stage" id="stage" data-hero-step="5" aria-label="Interactive preview of Creas lyrics over a Windows desktop">
             <div class="stage-wallpaper" aria-hidden="true">
               <div class="mock-window">
                 <div class="mock-window-bar">
@@ -159,7 +225,7 @@
             </div>
           </figure>
 
-          <div class="stage-dock">
+          <div class="stage-dock" data-hero-step="6">
             <div class="stage-pills" role="group" aria-label="Featured lyric styles">
               <button type="button" class="pill-btn is-active" data-style="ship">Ship</button>
               <button type="button" class="pill-btn" data-style="constellation">Constellation</button>
@@ -176,36 +242,36 @@
 
       <section class="section" id="styles">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head" data-reveal>
             <h2>Sixteen ways to read a song</h2>
             <p>
               Select any style below to preview it on the desktop stage. Inside Creas, every style runs on a built-in demo track even with no music playing, and you can pin favorites to the tray menu.
             </p>
           </div>
-          <div class="style-index" id="style-index" role="list" aria-label="All sixteen lyric styles"></div>
+          <div class="style-index" id="style-index" data-reveal-stagger="styles" role="list" aria-label="All sixteen lyric styles"></div>
         </div>
       </section>
 
       <section class="section" id="how-it-works">
         <div class="container split-layout">
           <div class="editorial-notes">
-            <h2>Designed to stay out of the way</h2>
+            <h2 data-reveal>Designed to stay out of the way</h2>
 
-            <article class="note-item">
+            <article class="note-item" data-reveal-item>
               <h3>Click-through by default</h3>
               <p>
                 The lyric window floats above every other app while passing mouse and keyboard input straight through. Keep coding, reading, or gaming underneath without moving anything out of sight.
               </p>
             </article>
 
-            <article class="note-item">
+            <article class="note-item" data-reveal-item>
               <h3>Matched to the record</h3>
               <p>
                 Turn on album-cover matching to pull lyric, highlight, and secondary colors straight from Spotify, or dial them in by hand across seven typefaces and a scale range from 25% to 180%.
               </p>
             </article>
 
-            <article class="note-item">
+            <article class="note-item" data-reveal-item>
               <h3>Quiet in the system tray</h3>
               <p>
                 Close the Settings window once you pick a look and Creas frees its renderer while keeping only the overlay and tray icon running. Right-click the tray icon to switch pinned styles mid-song, or nudge timing in 0.1s steps from the Spotify status panel.
@@ -213,30 +279,30 @@
             </article>
           </div>
 
-          <aside class="spec-panel" aria-label="Technical specifications">
+          <aside class="spec-panel" data-reveal aria-label="Technical specifications">
             <h3>Specifications</h3>
             <dl class="spec-list">
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Platform</dt>
                 <dd>Windows 10 / 11 (64-bit)</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Music player</dt>
                 <dd>Spotify Desktop via Windows SMTC</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Lyrics source</dt>
                 <dd>LRCLIB, word-level and synced</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Scale range</dt>
                 <dd>25% to 180%, 7 typefaces</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Settings file</dt>
                 <dd>%LOCALAPPDATA%\creas\settings.json</dd>
               </div>
-              <div class="spec-row">
+              <div class="spec-row" data-reveal-item>
                 <dt>Telemetry</dt>
                 <dd>None — only track title, artist, and duration leave your PC to look up lyrics</dd>
               </div>
@@ -247,92 +313,115 @@
 
       <section class="section" id="download">
         <div class="container">
-          <div class="section-head">
-            <h2>Download v1.0.0</h2>
+          <div class="section-head" data-reveal>
+            <h2>Download v1.0.1</h2>
             <p>
               Pick the package that fits your setup. The per-user installer works for most Windows PCs without asking for administrator permission.
             </p>
           </div>
 
-          <div class="download-panel">
-            <div class="download-row is-recommended">
+          <div class="download-panel" data-reveal>
+            <div class="download-row is-recommended" data-reveal-item>
               <div class="download-info">
                 <div class="download-title">
-                  <strong>Creas_1.0.0_x64-setup.exe</strong>
-                  <span class="download-size">2.50 MB</span>
+                  <strong>Creas_1.0.1_x64-setup.exe</strong>
+                  <span class="download-size">2.54 MB</span>
                 </div>
                 <p>Per-user Windows installer with no administrator prompt, Start Menu shortcut, uninstaller, and automatic WebView2 check.</p>
               </div>
               <a
                 class="btn btn-primary"
-                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-setup.exe"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.1_x64-setup.exe"
               >
                 Download installer
               </a>
             </div>
 
-            <div class="download-row">
+            <div class="download-row" data-reveal-item>
               <div class="download-info">
                 <div class="download-title">
-                  <strong>Creas_1.0.0_x64_en-US.msi</strong>
-                  <span class="download-size">3.42 MB</span>
+                  <strong>Creas_1.0.1_x64_en-US.msi</strong>
+                  <span class="download-size">3.47 MB</span>
                 </div>
                 <p>Standard Windows Installer package for managed or traditional installs.</p>
               </div>
               <a
                 class="btn btn-secondary"
-                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64_en-US.msi"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.1_x64_en-US.msi"
               >
                 Download MSI
               </a>
             </div>
 
-            <div class="download-row">
+            <div class="download-row" data-reveal-item>
               <div class="download-info">
                 <div class="download-title">
-                  <strong>Creas_1.0.0_x64-portable.zip</strong>
-                  <span class="download-size">3.10 MB</span>
+                  <strong>Creas_1.0.1_x64-portable.zip</strong>
+                  <span class="download-size">3.16 MB</span>
                 </div>
                 <p>Extract the archive and run creas.exe directly without installing anything.</p>
               </div>
               <a
                 class="btn btn-secondary"
-                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.0_x64-portable.zip"
+                href="https://github.com/fiqriaqias/Creas/releases/latest/download/Creas_1.0.1_x64-portable.zip"
               >
                 Download portable
               </a>
             </div>
 
-            <div class="smartscreen-note">
-              <strong>Note about Windows SmartScreen:</strong> Version 1.0.0 is not yet code-signed, so Windows may show a prompt saying "Windows protected your PC". Choose <em>More info</em> and then <em>Run anyway</em>. You can check the SHA-256 hashes below before launching.
+            <div class="smartscreen-note" data-reveal-item>
+              <strong>Note about Windows SmartScreen:</strong> Version 1.0.1 is not yet code-signed, so Windows may show a prompt saying "Windows protected your PC". Choose <em>More info</em> and then <em>Run anyway</em>. You can check the SHA-256 hashes below before launching.
             </div>
 
-            <details class="checksum-box">
+            <details class="checksum-box" data-reveal-item>
               <summary>Verify SHA-256 checksums</summary>
               <div class="checksum-inner">
-                <pre id="checksum-text">f8bd41e0c6f06e31d6f1d3310fb31c13bc34ba6fe4c4ec5b0e8946a34d3ce679  Creas_1.0.0_x64-setup.exe
-3abb781d576ece48994308b0c3b255f3be95b8dc42318b796e51864faf58ed54  Creas_1.0.0_x64_en-US.msi
-b034b732b0ea9d26ecf310fd3a652d6860c04153df0f272959b051be29720f45  Creas_1.0.0_x64-portable.zip</pre>
+                <pre id="checksum-text">da7b5a699ca0b6113614b5c747f1ba2037bf7f917e7249d3e23da0d92a922fb1  Creas_1.0.1_x64-setup.exe
+63ad45002e70fded7405329f6541db84e1a589ef64ca40e8e39f7aecde665d8c  Creas_1.0.1_x64_en-US.msi
+1ebcd9762977f2160736d2c1e849adc89bab119bb3cd8bac79b5d3f6e28a8e75  Creas_1.0.1_x64-portable.zip</pre>
                 <div class="checksum-actions">
                   <button type="button" class="btn btn-secondary btn-small" id="copy-checksums">
                     Copy checksums
                   </button>
-                  <span class="checksum-hint">Check in PowerShell with Get-FileHash .\Creas_1.0.0_x64-setup.exe -Algorithm SHA256</span>
+                  <span class="checksum-hint">Check in PowerShell with Get-FileHash .\Creas_1.0.1_x64-setup.exe -Algorithm SHA256</span>
                 </div>
               </div>
             </details>
+          </div>
+
+          <div class="support-banner" data-reveal>
+            <div class="support-banner-copy">
+              <h3>Support the project</h3>
+              <p>Creas is free, lightweight, and built without ads or tracking. If it makes your daily listening better, you can fuel future styles and updates on SociaBuzz.</p>
+            </div>
+            <a
+              class="btn btn-coffee"
+              href="https://sociabuzz.com/fiqriaqias/tribe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="coffee-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" x2="6" y1="2" y2="4" />
+                <line x1="10" x2="10" y1="2" y2="4" />
+                <line x1="14" x2="14" y1="2" y2="4" />
+              </svg>
+              <span>Buy me a coffee</span>
+            </a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container footer-inner" data-reveal>
         <div class="footer-brand">
-          <span>Creas v1.0.0 by creaqias</span>
+          <span>Creas v1.0.1 by creaqias</span>
           <span class="footer-copy">Copyright © 2026 creaqias</span>
         </div>
         <div class="footer-links">
+          <a href="https://sociabuzz.com/fiqriaqias/tribe" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
           <a href="https://github.com/fiqriaqias/Creas" target="_blank" rel="noopener">GitHub Repository</a>
           <a href="https://github.com/fiqriaqias/Creas/releases" target="_blank" rel="noopener">All Releases</a>
         </div>
